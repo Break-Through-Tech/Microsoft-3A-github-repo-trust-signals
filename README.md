@@ -8,7 +8,8 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 
 | Name             | GitHub Handle | Contribution                                                             |
 |------------------|---------------|--------------------------------------------------------------------------|
-| Neha Modi        | @NehaM2025    | Trust signal evaluation, logistic regression modeling, ROC-AUC analysis, project documentation, and coordination.|
+| Neha Modi        | @NehaM2025    | Trust signal evaluation, logistic regression modeling, ROC-AUC analysis, project documentation, and coordination. |
+| Aiden Xie        | @2luxuria86   | Combined model training & evaluation, community engagement feature engineering & analysis, live repository error analysis. |
 
 ---
 
@@ -114,12 +115,12 @@ These data provide the foundation for extracting and evaluating repository-level
 We engineered 23 metadata features with the goal of separating easily manufactured or botted metrics from community activity:
 
 1. **Popularity & Size (5 signals):** `stargazers_count`, `forks_count`, `subscribers_count`, `open_issues_count`, and codebase `size`.
-2. ** Activity Engagement Ratios (4 signals):**
+2. **Activity Engagement Ratios (4 signals):**
    - `subscriber_star_ratio` (watchers per star measures current developer interest)
    - `fork_star_ratio` (forks per star measures developers building or adding to the code)
    - `issues_per_star` (community reports and discussions relative to stars)
    - `star_to_follower_ratio` (repository stars relative to owner followers)
-3. **Star Timing & Burstiness (4 signals):** `peak_stars`, `max_day_share` (share of total stars gained on the single busiest day), `active_day_ratio` (days with stars), and `burstiness` (`src/gh_signals/star_burstiness.py`) to detect artificial star-inflation campaigns.
+3. **Star Timing & Burstiness (4 signals):** `peak_stars`, `max_day_share` (share of total stars gained on the single busiest day), `active_day_ratio` (days with stars), and `burstiness` (`src/gh_signals/star_burstiness.py`) to detect artificial star inflated repos.
 4. **Maintenance (5 signals):** `age_days`, `days_since_push`, `stars_per_day`, `has_license`, and archived status.
 5. **Contributors & Owner Reputation (5 signals):** `contributor_activity_ratio`, `ghost_contributor_ratio`, `is_org_owned`, owner followers, and owner public repository count.
 
