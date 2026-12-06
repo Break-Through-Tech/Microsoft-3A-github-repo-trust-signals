@@ -9,7 +9,7 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 | Name             | GitHub Handle | Contribution                                                             |
 |------------------|---------------|--------------------------------------------------------------------------|
 | Neha Modi        | @NehaM2025    | Trust signal evaluation, logistic regression modeling, ROC-AUC analysis, project documentation, and coordination. |
-| Sonakshi Sharma  | @sonak11      | Data collection, shared dataset pipeline, signal engineering, exploratory data analysis, and the data sections of the paper and README. |
+| Sonakshi Sharma  | @sonak11      | Data collection, shared dataset pipeline, signal engineering, exploratory data analysis, and extensive project documentation through a paper and README. |
 | Aiden Xie        | @2luxuria86   | Combined model training & evaluation, community engagement feature engineering & analysis, live repository error analysis. |
 
 ---
