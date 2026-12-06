@@ -1,41 +1,38 @@
-# AI Studio Challenge Project Title
+# Microsoft 3A: GitHub Repository Trust Signals
+An interpretable, machine learning-based approach to evaluating the quality and trustworthiness of GitHub repositories using publicly available repository data.
 
-> 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
-
+> 💡 **Note for my team:** Hey everyone, it's Neha. Since we are quickly approaching our AI studio project deadline, I took the initiative to create our README. Below is my first draft. Please do not delete this note as it helps me remember that this README is unfinished.
 ---
 
 ### 👥 **Team Members**
 
-**Example:**
-
 | Name             | GitHub Handle | Contribution                                                             |
 |------------------|---------------|--------------------------------------------------------------------------|
-| Taylor Nguyen    | @taylornguyen | Data exploration, visualization, overall project coordination            |
-| Jordan Ramirez   | @jramirez     | Data collection, exploratory data analysis (EDA), dataset documentation  |
-| Amina Hassan     | @aminahassan  | Data preprocessing, feature engineering, data validation                 |
-| Priya Mehta      | @pmehta       | Model selection, hyperparameter tuning, model training and optimization  |
-| Chris Park       | @chrispark    | Model evaluation, performance analysis, results interpretation           |
+| Neha Modi        | @NehaM2025    | Trust signal evaluation, logistic regression modeling, ROC-AUC analysis, project documentation, and coordination. |
+| Sonakshi Sharma  | @sonak11      | Data collection, shared dataset pipeline, signal engineering, exploratory data analysis, and the data sections of the paper and README. |
+| Aiden Xie        | @2luxuria86   | Combined model training & evaluation, community engagement feature engineering & analysis, live repository error analysis. |
 
 ---
 
-## 🎯 **Project Highlights**
+## 🎯 Project Highlights
 
-**Example:**
-
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
+- Engineered repository-level trust signals using publicly available GitHub metadata and activity.
+- Evaluated individual signals using logistic regression and repeated stratified cross-validation.
+- Applied data preprocessing techniques, including median imputation and feature standardization, within cross-validation folds.
+- Used ROC-AUC to assess how effectively individual signals distinguish known-good repositories from uncertain repositories.
+- Explored the limitations of automated repository assessment, including the risk of false classifications and bias against newer or less-established projects.
 
 ---
 
-## 👩🏽‍💻 **Setup and Installation**
+## 👩🏽‍💻 Setup and Installation
 
-<Please feel free to edit this as the project progresses>
+Ensure that [uv](https://docs.astral.sh/uv/getting-started/installation/) is installed and available. Check with:
 
-Ensure that [uv](https://docs.astral.sh/uv/getting-started/installation/) is installed and available. Check with `uv --version`.
+```bash
+uv --version
+```
 
-Create uv virtual environment and install dependencies:
+### Create the Virtual Environment and Install Dependencies
 
 ```bash
 uv sync --frozen --all-extras --all-groups
@@ -49,7 +46,7 @@ uv sync -U --all-extras --all-groups
 
 ### Code Quality
 
-Format, lint, and type check (works for notebooks as well):
+Format, lint, and type check:
 
 ```bash
 uv run ruff format && uv run ruff check --fix && uv run ty check
@@ -83,94 +80,223 @@ A repo that does not exist or is private raises `RepoUnavailableError`.
 
 ### GitHub API Token
 
-This is optional but recommended. The [GitHub API client](src/gh_signals/github_client.py) can be provided authentication with your GitHub account for higher rate limits. There are a few options to do this:
-- (Recommended) Install the [GH CLI](https://cli.github.com/) and run `gh auth token`
-- Set a `GITHUB_TOKEN` environment variable
-  - Go to [New fine-grained personal access token](https://github.com/settings/personal-access-tokens/new)
-  - Name, description, expiration can be anything. Owner should be your account
-  - Set Repository access to "Public repositories" and no permissions
-  - Generate token
-  - Copy and set it as an [environment variable](https://en.wikipedia.org/wiki/Environment_variable) on your system
+Authentication is optional but recommended to increase GitHub API rate limits.
 
-**Important**: NEVER commit, include in a notebook, or share your token!
+There are a few options:
 
----
+- **Recommended:** Install the [GitHub CLI](https://cli.github.com/) and run `gh auth token`.
+- Set a `GITHUB_TOKEN` environment variable.
+- Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new):
+  - Set the owner to your GitHub account.
+  - Set repository access to "Public repositories."
+  - No additional permissions are required.
+  - Generate and configure the token as an environment variable.
 
-## 🏗️ **Project Overview**
+**Important:** NEVER commit, include in a notebook, or share your token!
 
-**Describe:**
+### Run the Analysis
 
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
+[Insert verified commands for generating repository features, training models, and evaluating results.]
 
 ---
 
-## 📊 **Data Exploration**
+## 🏗️ Project Overview
 
-**You might consider describing the following (as applicable):**
+The rapid adoption of AI coding agents has contributed to a significant increase in the number of repositories and development activity on GitHub. As the volume of available code grows, it becomes increasingly difficult to distinguish high-quality, actively maintained repositories from repositories that may have questionable or misleading trust signals.
 
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
+Developed through the Break Through Tech AI Studio Fall 2026 program in collaboration with Microsoft, this project explores how publicly available GitHub data can be used to evaluate repository quality.
 
-**Potential visualizations to include:**
+The objective is to develop a repository-level trust assessment using multiple signals derived from repository metadata, contributor activity, and development patterns. These signals are used to estimate the likelihood that a repository is high quality.
 
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
+Importantly, the project is designed to supplement human judgment rather than replace it. A low or uncertain assessment should not automatically imply that a repository is malicious or unusable. The approach also considers how automated assessments might disadvantage newer or less-established repositories.
 
 ---
 
-## 🧠 **Model Development**
+## 📊 Data Exploration
 
-**You might consider describing the following (as applicable):**
+The project draws on publicly available GitHub data and repository datasets provided through the challenge.
 
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+### Repository Datasets
 
+The dataset has 106 labeled repositories.
+Our advisor chose both lists, and people reviewed them.
+Neither list is a statement of fact about quality, so we treat the labels as the best available ground truth.
+
+- **Known-good repositories (`data/good_repos.csv`):** 82 well-used projects from reputable organizations or users.
+- **Uncertain repositories (`data/uncertain.csv`):** 24 projects with limited history, little engagement for their stars, or heavy marketing. "Uncertain" means we lack evidence, not that a repository is bad.
+
+The advisor gave us names only, so we collected every value ourselves from public GitHub data.
+We never download or run any repository's code.
+
+| Item | Value |
+|---|---|
+| Source | GitHub REST API metadata and daily star counts, snapshot taken 2026-11-08 |
+| Size | 106 rows by 28 columns (5 identifiers and 23 signals) |
+| Class balance | 82 good and 24 uncertain |
+| Split | 84 train and 22 test rows, stratified 80/20, seed 42 |
+| Range | 633 to 254,897 stars, and 119 days to 18.6 years old |
+| Shared files | `data/features.csv`, `data/train_split.csv`, `data/test_split.csv`, `data/manifest.json` (see [data/README.md](data/README.md)) |
+
+`full_name` is the key across every file.
+Three repositories were renamed or re-cased since they were listed, so `listed_as` keeps the original name.
+
+### GitHub REST API
+
+The GitHub REST API provides public repository metadata and activity, including contributors, issues, and star history.
+These data are the foundation for every signal.
+
+### Data Preprocessing, Cleaning, and Assumptions
+
+1. **One shared dataset.** `src/gh_signals/build_dataset.py` builds `data/features.csv` for everyone, so all results are comparable.
+2. **Bots removed.** Bot accounts are excluded from both contributor signals so automation does not look like real people.
+3. **Undefined ratios stay empty.** A ratio with no valid denominator is left blank, never set to 0. The 2026-11-08 snapshot has no missing values, but models still impute.
+4. **Star timing from daily counts.** GitHub limited access to the list of who starred a repository, so the star timing signals use daily star counts through the day before the snapshot.
+5. **Fit on training data only.** Median imputation and standardization are fit inside each training fold, and on the train rows only for the final split.
+6. **Incomplete data is flagged.** When signals cannot be fetched, scoring imputes them, lists them in `missing_signals`, and falls back to `uncertain` if too many are missing.
+
+Assumptions and limits:
+
+- The sample is small, so every result is an estimate and not a guarantee.
+- Age and owner type are confounded with the labels. Almost every good repository is old and organization-owned, so models can lean on those two signals alone.
+- The labels were chosen with AI assistance and human review, and could contain mistakes.
+
+### Feature Engineering
+
+We engineered 23 metadata features with the goal of separating easily manufactured or botted metrics from community activity:
+
+1. **Popularity & Size (5 signals):** `stargazers_count`, `forks_count`, `subscribers_count`, `open_issues_count`, and codebase `size`.
+2. **Activity Engagement Ratios (4 signals):**
+   - `subscriber_star_ratio` (watchers per star measures current developer interest)
+   - `fork_star_ratio` (forks per star measures developers building or adding to the code)
+   - `issues_per_star` (community reports and discussions relative to stars)
+   - `star_to_follower_ratio` (repository stars relative to owner followers)
+3. **Star Timing & Burstiness (4 signals):** `peak_stars`, `max_day_share` (share of total stars gained on the single busiest day), `active_day_ratio` (days with stars), and `burstiness` (`src/gh_signals/star_burstiness.py`) to detect artificial star inflated repos.
+4. **Maintenance (5 signals):** `age_days`, `days_since_push`, `stars_per_day`, `has_license`, and archived status.
+5. **Contributors & Owner Reputation (5 signals):** `contributor_activity_ratio`, `ghost_contributor_ratio`, `is_org_owned`, owner followers, and owner public repository count.
+
+### Exploratory Data Analysis
+
+We compared known-good and uncertain repositories on every signal.
+Medians below are good versus uncertain.
+
+![Age distribution](docs/figures/age_distribution.png)
+
+**Age is the strongest single separator.**
+Good repositories have a median age of 10.7 years, and uncertain ones 0.9 years.
+14 of the 15 repositories under one year old are uncertain, and 70 of the 71 repositories over five years old are good.
+This is why we tested models with and without age.
+
+![Engagement and owner signals](docs/figures/engagement_signals.png)
+
+**Engagement per star is higher for good repositories.**
+Stars alone separate the classes weakly (median 48,983 versus 11,322), because stars are easy to inflate.
+Watchers per 1,000 stars (19.5 versus 3.9) and forks per star (0.22 versus 0.09) separate them far better, since watching and forking take more effort.
+
+**Owner reputation differs sharply.**
+Owners of good repositories have a median of 16,213 followers, versus 530 for uncertain ones.
+81 of 82 good repositories are organization-owned, versus 13 of 24 uncertain ones.
+Much of the combined model's gain comes from these owner signals, so we do not treat the score as proof.
+
+**Star timing separates the classes.**
+The busiest single day holds a median of 8.5% of an uncertain repository's stars, versus 1.3% for a good one.
+
+**Some signals carry little information on their own.**
+License presence, archived status, and ghost contributors do not help. Only one repository lacks a license, none are archived, and only three have any ghost contributors.
+
+Regenerate the figures with:
+
+```bash
+uv run python -m gh_signals.eda_figures
+```
 
 ---
 
-## 📈 **Results & Key Findings**
+## 🧠 Model Development
 
-**You might consider describing the following (as applicable):**
+The project approaches repository trust assessment as a feature engineering and classification problem.
 
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
+Rather than relying on a single repository characteristic, the approach examines multiple signals that may independently or collectively provide evidence of repository quality.
 
-**Potential visualizations to include:**
+### Individual Signal Evaluation
 
-* Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
+To understand the predictive value of individual signals, we trained a separate logistic regression model for each signal.
 
----
+The evaluation used:
 
-## 🚀 **Next Steps**
+- **Cross-validation:** Stratified 5-fold cross-validation.
+- **Repeated evaluation:** 10 different random seeds to examine consistency across splits.
+- **Preprocessing:** Median imputation and feature standardization performed within each training fold.
+- **Evaluation metric:** ROC-AUC (Area Under the Receiver Operating Characteristic Curve).
 
-**You might consider addressing the following (as applicable):**
+This approach allows us to compare individual signals while examining how consistently they distinguish known-good repositories from uncertain repositories across different data splits.
 
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+### Additional Modeling Approaches
 
----
-
-## 📝 **License**
-
-Specify how your project can be used by others. Choose an appropriate license and link it here (e.g., MIT, Apache 2.0). Make sure your Challenge Advisor approves of the selected license type. 
-
-**Example:**
-This project is licensed under the MIT License.
+[Document any additional models, feature selection strategies, or combined scoring methodologies implemented by the team.]
 
 ---
 
-## 📄 **References** (Optional but encouraged)
+## 📈 Results & Key Findings
 
-Cite relevant papers, articles, or resources that supported your project.
+[Insert final evaluation results, including individual signal performance, mean and standard deviation of ROC-AUC, and comparisons between signals.]
+
+### Key Findings
+
+- [Finding 1]
+- [Finding 2]
+- [Finding 3]
+
+### Visualizations
+
+[Insert cross-validation performance comparisons, signal evaluation plots, and other relevant visualizations.]
+
+Potential visualizations include:
+
+- Mean ROC-AUC comparison across individual trust signals.
+- ROC-AUC variability across repeated cross-validation runs.
+- Distribution of individual signal performance.
 
 ---
 
-## 🙏 **Acknowledgements** (Optional but encouraged)
+## 🚀 Next Steps
 
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+Repository trust cannot be established through a single metric. Individual signals may be misleading when evaluated without considering a repository's purpose, development stage, and context.
+
+Potential limitations and areas for further development include:
+
+- **New repository bias:** Newer or smaller repositories may have limited activity despite being legitimate, useful projects.
+- **False classifications:** Unusual repository characteristics do not necessarily indicate malicious intent or poor quality.
+- **Signal reliability:** Individual signals may have limited predictive power when considered independently.
+- **Data limitations:** Public GitHub metadata does not capture every aspect of software quality, security, or maintainability.
+
+Future development may include combining multiple signals into an overall repository-level trust score, evaluating the approach on additional repositories, and further examining the reliability and potential biases of individual signals.
+
+---
+
+## 📝 License
+
+[Specify the license selected for the project.]
+
+This project is licensed under the [License Name] License.
+
+---
+
+## 📄 References
+
+- He, H., et al. "4.5 Million (Suspected) Fake Stars in GitHub: A Growing Spiral of Popularity Contests, Scams, and Malware." ICSE 2026. [arXiv:2412.13459](https://arxiv.org/abs/2412.13459)
+- [StarScout: fake star detection tool and dataset](https://github.com/hehao98/StarScout)
+- [GitHub REST API Documentation](https://docs.github.com/en/rest)
+- Borges, H., and Valente, M. T. "What's in a GitHub Star? Understanding Repository Starring Practices in a Social Coding Platform." Journal of Systems and Software, 2018. [arXiv:1811.07643](https://arxiv.org/abs/1811.07643)
+- Goh, K.-I., and Barabasi, A.-L. "Burstiness and Memory in Complex Systems." EPL, 2008. [arXiv:physics/0610233](https://arxiv.org/abs/physics/0610233)
+- [OpenSSF Scorecard](https://github.com/ossf/scorecard)
+- [GitHub Octoverse](https://github.blog/news-insights/octoverse/)
+- Breiman, L. "Random Forests." Machine Learning, 45(1), 2001. [doi:10.1023/A:1010933404324](https://doi.org/10.1023/A:1010933404324)
+- Pedregosa, F., et al. "Scikit-learn: Machine Learning in Python." JMLR, 12, 2011. [jmlr.org](https://jmlr.org/papers/v12/pedregosa11a.html)
+
+---
+
+## 🙏 Acknowledgements
+
+This project was completed as part of the Break Through Tech AI Studio Fall 2026 program in collaboration with Microsoft.
+
+Special thanks to our Challenge Advisor, David Koleczek, and AI Studio Coach, Sai Duddu, for their guidance and support.
