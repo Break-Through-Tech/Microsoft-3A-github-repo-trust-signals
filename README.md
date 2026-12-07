@@ -11,6 +11,8 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 | Neha Modi        | @NehaM2025    | Trust signal evaluation, logistic regression modeling, ROC-AUC analysis, project documentation, and coordination. |
 | Sonakshi Sharma  | @sonak11      | Data collection, shared dataset pipeline, signal engineering, exploratory data analysis, and extensive project documentation through a paper and README. |
 | Aiden Xie        | @2luxuria86   | Combined model training & evaluation, community engagement feature engineering & analysis, live repository error analysis. |
+| Losritha Nallamala | @losritha24 |API Data Extraction, Creating dataset and training set, Improving trust score, interactive demo app interface |
+
 
 ---
 
@@ -23,6 +25,16 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 - Explored the limitations of automated repository assessment, including the risk of false classifications and bias against newer or less-established projects.
 
 ---
+
+## 🛠️ Setup and Installation
+
+### Option A: Use the Live Web Demo (No Setup Required)
+1. Navigate to the [Repository Trust Score Demo](https://losritha24.github.io/github-repo-trust-score/).
+2. Paste a public GitHub repository URL (e.g., `https://github.com/microsoft/vscode`) into the **Repository URL** input field, or select one of the quick-test sample repositories.
+3. Click **Score repository** to view the 0–100 trust score, assigned tier, and individual signal breakdown.
+
+
+### Option B: Run Locally
 
 ## 👩🏽‍💻 Setup and Installation
 
@@ -218,6 +230,14 @@ This approach allows us to compare individual signals while examining how consis
 
 ---
 
+## 💻 Code Highlights
+
+* **`src/` (Scoring & Feature Extraction Pipeline):** Extracts public GitHub REST API metadata signals (e.g., star history, repository activity, contributor metrics) and runs them through standardized preprocessing and logistic regression evaluation models.
+* **`dataset-training-model/` (Model Training & Cross-Validation):** Contains the scripts for stratified 5-fold cross-validation across 10 random seeds, performing median imputation, feature standardization, and ROC-AUC evaluation for individual trust signals.
+* **`notebooks/` (Exploratory Data Analysis):** Houses the Jupyter notebooks used to inspect dataset distributions, validate label quality (known-good vs. uncertain repositories), and generate signal performance visualizations.
+* **Interactive Web Demo (`losritha24.github.io/github-repo-trust-score/`):** Frontend application that accepts any public GitHub URL, evaluates public metadata without cloning repository files, and outputs a **0–100 trust score**, a trust tier (**Established**, **Mixed**, or **Limited**), and the underlying signal breakdown.
+
+
 ## 📈 Results & Key Findings
 
 [Insert final evaluation results, including individual signal performance, mean and standard deviation of ROC-AUC, and comparisons between signals.]
@@ -250,6 +270,10 @@ Potential limitations and areas for further development include:
 - **False classifications:** Unusual repository characteristics do not necessarily indicate malicious intent or poor quality.
 - **Signal reliability:** Individual signals may have limited predictive power when considered independently.
 - **Data limitations:** Public GitHub metadata does not capture every aspect of software quality, security, or maintainability.
+- **Decision-Aid Positioning & Guardrails:** Keep the product scoped as a decision aid rather than an automated gatekeeper—continuing to withhold numerical scores for repositories under 90 days old or with fewer than 50 stars to prevent premature or noisy judgments.
+- **Uncertainty & Confidence Communication:** Pair every numerical score with an explicit score range or confidence statement so users understand the reliability and variance behind each rating.
+- **Human-in-the-Loop Feedback Evaluation:** Review existing user feedback notes (*"about right"*, *"too high"*, *"too low"*) strictly as a held-out evaluation set to audit model calibration, keeping them excluded from model training unless manually verified and labeled.
+
 
 Future development may include combining multiple signals into an overall repository-level trust score, evaluating the approach on additional repositories, and further examining the reliability and potential biases of individual signals.
 
