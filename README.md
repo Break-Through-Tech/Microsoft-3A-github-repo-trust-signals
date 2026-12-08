@@ -87,8 +87,19 @@ There are a few options:
 **Important:** NEVER commit, include in a notebook, or share your token!
 
 ### Run the Analysis
+```bash
+# 1. Build the unified dataset and standardized train/test splits
+uv run python -m gh_signals.build_dataset
 
-[Insert verified commands for generating repository features, training models, and evaluating results.]
+# 2. Extract engineered trust signals
+uv run python notebooks/build_features.py
+
+# 3. Evaluate trust signals and combined models
+uv run python -m gh_signals.evaluate
+uv run python -m gh_signals.score_eval
+```
+
+You can also explore interactive visualizations and model comparisons in `notebooks/005_repeated_signal_auc_evaluation.ipynb` and `notebooks/006_combined_model_engagement_evaluation.ipynb`
 
 ---
 
