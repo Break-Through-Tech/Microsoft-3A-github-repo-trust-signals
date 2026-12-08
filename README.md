@@ -298,6 +298,4 @@ This project is licensed under the [License Name] License.
 
 ## 🙏 Acknowledgements
 
-This project was completed as part of the Break Through Tech AI Studio Fall 2026 program in collaboration with Microsoft.
-
-Special thanks to our Challenge Advisor, David Koleczek, and AI Studio Coach, Sai Duddu, for their guidance and support.
+Special thanks to our Challenge Advisor, David Koleczek, and AI Studio Coach, Sai Duddu, for their mentorship throughout the past several months. We're also grateful to Break Through Tech for the opportunity to work on this challenge.
