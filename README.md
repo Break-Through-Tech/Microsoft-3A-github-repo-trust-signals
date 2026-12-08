@@ -337,6 +337,12 @@ The full evaluation is in [notebooks/004_random_forest_evaluation.ipynb](noteboo
 
 ---
 
+## 💭 Discussion and Reflection
+
+Throughout the project we learned that evaluating GitHub repositories requires more than just looking at metrics such as stars and forks that are purely based on popularity. Combining single features and composite features through Logistic Regression and Random Forest models allowed us to get a more complete picture of repository activity, engagement & overall trustworthiness. One thing that worked well for us was using multiple evaluation methods like cross-validation, ROC-AUC scores, and confusion matrices to compare our models and gain a greater understanding of their performance. Our dataset could've used some expanding since it only contained 106 repositories, which limited how confidently our model could generalize our results to other repositories. We also found that owner reputation and repository age could influence predictions, potentially disadvantage newer projects and individually maintain repositories. There was also GitHub API limitations also made collecting some other repository data more difficult. As a whole, we learned that a high trust score does not guarantee that a repository is safe or high quality, likewise, a low score doesn't constitute an untrustworthy repository. The uncertain classification tier was important because it prevents the model from automatically treating repositories with limited evidence as untrustworthy, simply, the model just didn't have enough evidence to classify. Given some more time, we would expand our existing dataset and improve how the system communicates prediction confidence.
+
+---
+
 ## 🚀 Next Steps
 
 Repository trust cannot be established through a single metric. Individual signals may be misleading when evaluated without considering a repository's purpose, development stage, and context.
@@ -358,9 +364,9 @@ Future development may include combining multiple signals into an overall reposi
 
 ## 📝 License
 
-[Specify the license selected for the project.]
+This project is licensed under the MIT License.
 
-This project is licensed under the [License Name] License.
+You are free to use, modify, and distribute this project in accordance with the terms of the license.
 
 ---
 
