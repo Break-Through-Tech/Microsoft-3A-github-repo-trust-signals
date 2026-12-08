@@ -7,7 +7,7 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 |------------------|---------------|--------------------------------------------------------------------------|
 | Neha Modi        | @NehaM2025    | Trust signal evaluation, logistic regression modeling, ROC-AUC analysis, research paper writing, and task management |
 | Sonakshi Sharma  | @sonak11      | Data collection, shared dataset pipeline, signal engineering, exploratory data analysis, and extensive project documentation through a paper |
-| Aiden Xie        | @2luxuria86   | Combined model training & evaluation, community engagement feature engineering & analysis, live repository error analysis |
+| Aiden Xie        | @2luxuria86   | Combined model training & evaluation, community engagement feature engineering and analysis, live repository error analysis |
 | Losritha Nallamala | @losritha24 | API Data Extraction, Creating dataset and training set, Improving trust score, interactive demo app interface |
 | Deborah Folorunsho | @deborahfolorunsho5 | Random forest model and evaluation, owner reputation and archived signals, dataset v2, `score_repo` trust score entry point, final model validation and findings |
 
@@ -26,6 +26,16 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 
 ## 🛠️ Setup and Installation
 
+### Repository Structure
+
+```text
+├── data/               # Labeled datasets, splits, and evaluation CSVs
+├── docs/               # Evaluation writeups and generated report figures
+├── notebooks/          # Exploratory data analysis and model evaluation notebooks
+├── src/gh_signals/     # Core Python package (API client, feature extraction, scoring, evaluation)
+└── tests/              # Unit tests
+```
+
 ### Option A: Use the Live Web Demo (No Setup Required)
 1. Navigate to the [Repository Trust Score Demo](https://losritha24.github.io/github-repo-trust-score/).
 2. Paste a public GitHub repository URL (e.g., `https://github.com/microsoft/vscode`) into the **Repository URL** input field, or select one of the quick-test sample repositories.
@@ -34,7 +44,11 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 
 ### Option B: Run Locally
 
-## 👩🏽‍💻 Setup and Installation
+Clone the Repository
+```bash
+git clone [https://github.com/](https://github.com/)<your-org-or-username>/<your-repo-name>.git
+cd <your-repo-name>
+```
 
 Ensure that [uv](https://docs.astral.sh/uv/getting-started/installation/) is installed and available. Check with:
 
@@ -88,18 +102,25 @@ There are a few options:
 
 ### Run the Analysis
 ```bash
-# 1. Build the unified dataset and standardized train/test splits
+# 1. Build the unified dataset and standardized 80/20 train/test splits
 uv run python -m gh_signals.build_dataset
 
 # 2. Extract engineered trust signals
 uv run python notebooks/build_features.py
 
-# 3. Evaluate trust signals and combined models
+# 3. Run cross-validation, combined model evaluation, and external repos
 uv run python -m gh_signals.evaluate
 uv run python -m gh_signals.score_eval
+uv run python -m gh_signals.external_eval
+
+# 4. Regenerate report figures in docs/figures/
+uv run python -m gh_signals.eda_figures
 ```
 
-You can also explore interactive visualizations and model comparisons in `notebooks/005_repeated_signal_auc_evaluation.ipynb` and `notebooks/006_combined_model_engagement_evaluation.ipynb`
+You can also explore interactive visualizations and step by step model comparisons in:
+`notebooks/004_random_forest_evaluation.ipynb`
+`notebooks/005_repeated_signal_auc_evaluation.ipynb`
+`notebooks/006_combined_model.ipynb`
 
 ---
 
