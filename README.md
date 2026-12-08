@@ -93,13 +93,11 @@ There are a few options:
 
 ## 🏗️ Project Overview
 
-The rapid adoption of AI coding agents has contributed to a significant increase in the number of repositories and development activity on GitHub. As the volume of available code grows, it becomes increasingly difficult to distinguish high-quality, actively maintained repositories from repositories that may have questionable or misleading trust signals.
+The rapid adoption of AI coding agents has accelerated software creation, and GitHub reported 121 million new repositories in 2025, its biggest year yet. That growth gives developers more projects to choose from, but it also makes it harder to tell which ones are worth relying on. Star counts are a common shortcut, yet stars can be bought or coordinated, so a popular repository is not always a trustworthy one.
 
-Developed through the Break Through Tech AI Studio Fall 2026 program in collaboration with Microsoft, this project explores how publicly available GitHub data can be used to evaluate repository quality.
+Developed through the Break Through Tech AI Studio Fall 2026 program in collaboration with Microsoft, our project estimates how confident we can be that a GitHub repository is high quality, using only public metadata. We started with 106 repositories labeled by our challenge advisor as either known-good or uncertain, engineered 23 signals covering popularity, engagement, star timing, maintenance, contributors, and ownership, and tested each signal on its own. We then combined the strongest ones into a single 0 to 100 trust score with a tier and a list of limitations. We label the second group "uncertain" rather than "bad" on purpose, because a low score means limited evidence, not that a repository is malicious or unusable.
 
-The objective is to develop a repository-level trust assessment using multiple signals derived from repository metadata, contributor activity, and development patterns. These signals are used to estimate the likelihood that a repository is high quality.
-
-Importantly, the project is designed to supplement human judgment rather than replace it. A low or uncertain assessment should not automatically imply that a repository is malicious or unusable. The approach also considers how automated assessments might disadvantage newer or less-established repositories.
+This work matters to Microsoft because GitHub is central to how developers build, share, and adopt software. Product engineering teams, developer platform teams, security researchers, and organizations that use open-source code all need to evaluate repositories before relying on them, and doing that by hand is slow. A transparent, signal-based score can help them decide which projects deserve a closer look while explaining the evidence behind each result. Because automated scoring can disadvantage newer or less-established projects, we designed the score as a guide for human review rather than a final verdict, and we are open about where it falls short.
 
 ---
 
