@@ -9,6 +9,7 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 | Sonakshi Sharma  | @sonak11      | Data collection, shared dataset pipeline, signal engineering, exploratory data analysis, and extensive project documentation through a paper |
 | Aiden Xie        | @2luxuria86   | Combined model training & evaluation, community engagement feature engineering & analysis, live repository error analysis |
 | Losritha Nallamala | @losritha24 | API Data Extraction, Creating dataset and training set, Improving trust score, interactive demo app interface |
+| Deborah Folorunsho | @deborahfolorunsho5 | Random forest model and evaluation, owner reputation and archived signals, dataset v2, `score_repo` trust score entry point, final model validation and findings |
 
 
 ---
@@ -200,7 +201,7 @@ uv run python -m gh_signals.eda_figures
 
 ---
 
-## 🧠 Model Development
+## Model Development
 
 The project approaches repository trust assessment as a feature engineering and classification problem.
 
@@ -219,9 +220,35 @@ The evaluation used:
 
 This approach allows us to compare individual signals while examining how consistently they distinguish known-good repositories from uncertain repositories across different data splits.
 
-### Additional Modeling Approaches
+### Combined Trust Score
 
-[Document any additional models, feature selection strategies, or combined scoring methodologies implemented by the team.]
+The final trust score is the mean of two classifiers, a logistic regression and a random forest, each predicting the probability that a repository belongs to the known-good class.
+The probability is scaled to 0-100 and placed in one of three tiers: `trusted` (70 and up), `uncertain` (40 to 70), or `low_confidence` (under 40).
+A low score means little evidence of trust, never that a repository is bad.
+
+### Why These Methods
+
+- **Small labeled set.** With 106 repositories (82 good, 24 uncertain), simple models with few parameters generalize better than deep or heavily tuned models.
+- **Two complementary models.** Logistic regression is linear and interpretable but extrapolates on extreme values. The random forest captures thresholds and interactions but cannot extrapolate. They fail in different ways, so their disagreement is a useful signal in its own right.
+- **Uncertain by default.** The challenge asks us to prefer an uncertain label over a wrong one. When the two models differ by 30 or more points, or fewer than 80% of signals could be fetched, the tier is forced to `uncertain` whatever the score.
+- **scikit-learn pipelines.** Imputation, scaling, and the model are fitted together, so preprocessing never sees test data and the same object scores labeled and live repositories.
+
+### Model Inputs
+
+The combined models use 16 of the engineered features: the popularity and size signals, `fork_star_ratio`, `subscriber_star_ratio`, `issues_per_star`, `days_since_push`, `has_license`, archived status, and the contributor and owner reputation signals.
+
+Repository age (`age_days`) and `stars_per_day`, which is mostly a function of age, are deliberately excluded.
+The uncertain repositories are mostly young, so an age-based model learns "new" rather than "low quality" and penalizes new, well-meaning projects.
+Age is returned alongside the score as context only.
+
+### Pipeline and Training
+
+1. `gh_signals.build_dataset` fetches public metadata through the GitHub REST API and builds one row per labeled repository in `data/features.csv`. Repository contents are never downloaded.
+2. The data is split 80/20, stratified, with seed 42: 84 training and 22 test repositories.
+3. Each model is a pipeline. Missing values are imputed with the training median, and the logistic regression standardizes its inputs. The random forest uses 100 trees, a maximum depth of 5, and balanced class weights to offset the 82/24 imbalance.
+4. Models are evaluated with test ROC-AUC, precision, recall, and F1 at a 0.5 threshold, and with 5-fold cross-validation repeated 10 times on the training set, which is more stable than a 22-repository test set.
+5. A grid search with 5-fold cross-validation confirmed the random forest settings (0.992 AUC, tied with the best configuration).
+6. For live scoring, `score_repo` in `src/gh_signals/score.py` refits both models on all 106 labeled repositories and applies them to any public repository.
 
 ---
 
@@ -233,25 +260,53 @@ This approach allows us to compare individual signals while examining how consis
 * **Interactive Web Demo (`losritha24.github.io/github-repo-trust-score/`):** Frontend application that accepts any public GitHub URL, evaluates public metadata without cloning repository files, and outputs a **0–100 trust score**, a trust tier (**Established**, **Mixed**, or **Limited**), and the underlying signal breakdown.
 
 
-## 📈 Results & Key Findings
+## Results & Key Findings
 
-[Insert final evaluation results, including individual signal performance, mean and standard deviation of ROC-AUC, and comparisons between signals.]
+### Model Performance
+
+All results are on dataset v2. Precision, recall, and F1 treat good as the positive class at a 0.5 threshold.
+
+| Model | Signals | CV AUC | Test AUC | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Logistic regression | 16 | 0.989 ± 0.023 | 0.988 | 0.895 | 1.000 | 0.944 |
+| Random forest | 16 | 0.992 ± 0.023 | 1.000 | 1.000 | 0.941 | 0.970 |
+| Baseline: `subscriber_star_ratio` alone | 1 | 0.963 ± 0.058 | 0.965 | 0.842 | 0.941 | 0.889 |
+
+Both models beat the strongest single signal and are more stable across folds.
+On the test set, the random forest calls no uncertain repository good and misses one good repository (`recommenders-team/recommenders`).
+The logistic regression misses no good repository but calls two uncertain repositories good.
+The combined score separates the classes completely: the highest uncertain repository scores 52.2 and the lowest good repository 59.0, and both land in the `uncertain` tier rather than on the wrong side.
+
+![Test-set ROC curves](docs/figures/roc_curves.png)
+
+![Confusion matrices at a 0.5 threshold](docs/figures/confusion_matrices.png)
+
+### Individual Signals
+
+Of the 18 non-age signals evaluated individually, 15 reach a repeated cross-validation AUC above the 0.6 target on their own.
+The strongest are `subscriber_star_ratio` (0.95), `max_day_share` (0.90), `open_issues_count` (0.90), and `issues_per_star` (0.85).
+`contributor_activity_ratio` (0.56), `has_license` (0.48), and `ghost_contributor_ratio` (0.45) are weak because they barely vary across the labeled repositories.
+Full results are in `data/signal_cv_results.csv`.
+
+![Random forest feature importance](docs/figures/feature_importance.png)
+
+The random forest relies most on engagement relative to popularity: watchers per star and open issues per star.
+Importance describes what the model uses, not what makes a repository high quality.
 
 ### Key Findings
 
-- [Finding 1]
-- [Finding 2]
-- [Finding 3]
+- **Removing age costs little.** Without the two age signals, out-of-fold AUC over all 106 repositories drops only from 0.998 to 0.991, while young good repositories rise sharply: `anthropics/skills` from 40.4 to 78.3 and `openai/symphony` from 40.2 to 58.7.
+- **Tiers favor caution.** With the shipped tier rules, 74 of 82 good repositories are `trusted` and none is `low_confidence`. 18 of 24 uncertain repositories are `low_confidence`, and only one is `trusted`.
+- **Model disagreement catches ambiguous repositories.** The models disagree by 30 or more points on 9 labeled repositories, and all 9 are placed in the `uncertain` tier.
+- **Adding complexity does not clearly help.** Adding five star-timing signals raises cross-validation AUC slightly but lowers test AUC, so those signals stay out of the score.
 
-### Visualizations
+### Limitations
 
-[Insert cross-validation performance comparisons, signal evaluation plots, and other relevant visualizations.]
-
-Potential visualizations include:
-
-- Mean ROC-AUC comparison across individual trust signals.
-- ROC-AUC variability across repeated cross-validation runs.
-- Distribution of individual signal performance.
+The test set has only 5 uncertain repositories, so one repository changing sides moves uncertain-class recall by 20 points.
+The near-perfect AUCs mostly show that the two labeled lists are easy to separate. They differ in ways that still track age, such as fewer watchers and owner followers.
+Owner reputation favors established owners, and individually owned repositories are underrepresented among good examples.
+A larger and more varied uncertain set is needed before these metrics can be taken at face value.
+The full evaluation is in [notebooks/004_random_forest_evaluation.ipynb](notebooks/004_random_forest_evaluation.ipynb).
 
 ---
 
