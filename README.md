@@ -17,7 +17,7 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 
 - **Near-perfect separation of good and uncertain repos:** Our 18-signal trust score (logistic regression + random forest) reached a mean cross-validated ROC-AUC of **0.997**, up from 0.964 for repository age alone, and correctly classified all 22 held-out repositories.
 - **Engagement beats popularity:** Watchers per star (0.954) nearly matched age as the strongest single signal, while raw star count, the easiest metric to buy, scored only 0.705. 19 of 23 signals cleared our 0.6 ROC-AUC target on their own.
-- **We stress-tested our own result:** Ablations showed the gain over age depends on owner reputation. Without it, the lead shrank to about 0.013, indistinguishable from zero. An external test on 20 unlabeled repositories showed young and individually owned projects scored lower, which led us to add an uncertainty tier.
+- **We stress-tested our own result:** Once we took owner reputation out of the model, most of our improvement over age alone disappeared. Testing on 20 outside repositories also showed that young and individually owned projects score lower, so we added an "uncertain" tier instead of calling them bad.
 - **Reproducible and safe by design:** 106 repositories × 23 signals built from public GitHub metadata, rebuildable with one command and hash-verified, without ever downloading or running repository code.
 - **Usable by anyone:** An interactive demo turns any public repo URL into a 0-100 trust score, a tier, and a signal-by-signal breakdown, positioned as a guide for human review rather than a verdict.
 
