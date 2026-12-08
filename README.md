@@ -10,6 +10,7 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 | Aiden Xie        | @2luxuria86   | Combined model training & evaluation, community engagement feature engineering and analysis, live repository error analysis |
 | Losritha Nallamala | @losritha24 | API Data Extraction, Creating dataset and training set, Improving trust score, interactive demo app interface |
 | Deborah Folorunsho | @deborahfolorunsho5 | Random forest model and evaluation, owner reputation and archived signals, dataset v2, `score_repo` trust score entry point, final model validation and findings |
+| Shawnaundrae Davidson | @iqmajj | Live repository testing and validation, Live testing pipeline development, Feature engineering & integration, & composite trust scoring system implementation |
 
 
 ---
