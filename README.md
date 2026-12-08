@@ -46,8 +46,8 @@ An interpretable, machine learning-based approach to evaluating the quality and 
 
 Clone the Repository
 ```bash
-git clone [https://github.com/](https://github.com/)<your-org-or-username>/<your-repo-name>.git
-cd <your-repo-name>
+git clone [https://github.com/Break-Through-Tech/Microsoft-3A-github-repo-trust-signals.git](https://github.com/Break-Through-Tech/Microsoft-3A-github-repo-trust-signals.git)
+cd Microsoft-3A-github-repo-trust-signals
 ```
 
 Ensure that [uv](https://docs.astral.sh/uv/getting-started/installation/) is installed and available. Check with:
