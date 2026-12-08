@@ -1,28 +1,25 @@
-# Microsoft 3A: GitHub Repository Trust Signals
+# Evaluating GitHub Repository Trust with Machine Learning - Microsoft
 An interpretable, machine learning-based approach to evaluating the quality and trustworthiness of GitHub repositories using publicly available repository data.
-
-> 💡 **Note for my team:** Hey everyone, it's Neha. Since we are quickly approaching our AI studio project deadline, I took the initiative to create our README. Below is my first draft. Please do not delete this note as it helps me remember that this README is unfinished.
----
 
 ### 👥 **Team Members**
 
 | Name             | GitHub Handle | Contribution                                                             |
 |------------------|---------------|--------------------------------------------------------------------------|
-| Neha Modi        | @NehaM2025    | Trust signal evaluation, logistic regression modeling, ROC-AUC analysis, project documentation, and coordination. |
-| Sonakshi Sharma  | @sonak11      | Data collection, shared dataset pipeline, signal engineering, exploratory data analysis, and extensive project documentation through a paper and README. |
-| Aiden Xie        | @2luxuria86   | Combined model training & evaluation, community engagement feature engineering & analysis, live repository error analysis. |
-| Losritha Nallamala | @losritha24 |API Data Extraction, Creating dataset and training set, Improving trust score, interactive demo app interface |
+| Neha Modi        | @NehaM2025    | Trust signal evaluation, logistic regression modeling, ROC-AUC analysis, research paper writing, and task management |
+| Sonakshi Sharma  | @sonak11      | Data collection, shared dataset pipeline, signal engineering, exploratory data analysis, and extensive project documentation through a paper |
+| Aiden Xie        | @2luxuria86   | Combined model training & evaluation, community engagement feature engineering & analysis, live repository error analysis |
+| Losritha Nallamala | @losritha24 | API Data Extraction, Creating dataset and training set, Improving trust score, interactive demo app interface |
 
 
 ---
 
 ## 🎯 Project Highlights
 
-- Engineered repository-level trust signals using publicly available GitHub metadata and activity.
-- Evaluated individual signals using logistic regression and repeated stratified cross-validation.
-- Applied data preprocessing techniques, including median imputation and feature standardization, within cross-validation folds.
-- Used ROC-AUC to assess how effectively individual signals distinguish known-good repositories from uncertain repositories.
-- Explored the limitations of automated repository assessment, including the risk of false classifications and bias against newer or less-established projects.
+- **Near-perfect separation of good and uncertain repos:** Our 18-signal trust score (logistic regression + random forest) reached a mean cross-validated ROC-AUC of **0.997**, up from 0.964 for repository age alone, and correctly classified all 22 held-out repositories.
+- **Engagement beats popularity:** Watchers per star (0.954) nearly matched age as the strongest single signal, while raw star count, the easiest metric to buy, scored only 0.705. 19 of 23 signals cleared our 0.6 ROC-AUC target on their own.
+- **We stress-tested our own result:** Ablations showed the gain over age depends on owner reputation. Without it, the lead shrank to about 0.013, indistinguishable from zero. An external test on 20 unlabeled repositories showed young and individually owned projects scored lower, which led us to add an uncertainty tier.
+- **Reproducible and safe by design:** 106 repositories × 23 signals built from public GitHub metadata, rebuildable with one command and hash-verified, without ever downloading or running repository code.
+- **Usable by anyone:** An interactive demo turns any public repo URL into a 0-100 trust score, a tier, and a signal-by-signal breakdown, positioned as a guide for human review rather than a verdict.
 
 ---
 
